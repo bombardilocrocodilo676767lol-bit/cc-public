@@ -27,6 +27,20 @@ jobs:
             build/libs/*.jar
             !build/libs/*-sources.jar
           if-no-files-found: error
+      - name: Launch the game headless
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri >/dev/null
+          timeout 300 xvfb-run -a ./gradlew runClient > run.log 2>&1 || true
+          cp run.log /tmp/run.log
+          git checkout -q --orphan smoke-log
+          git rm -rfq --cached .
+          cp /tmp/run.log run.log
+          git add -f run.log
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "launch log"
+          git push -qf origin smoke-log
+          if grep -qE "Crash Report|Mixin apply .*failed|InvalidInjectionException" run.log; then exit 1; fi
+          grep -q "Sound engine started|Created: .*textures-atlas" -E run.log
       - name: Save log of a failed build
         if: failure()
         run: |
