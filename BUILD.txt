@@ -1,0 +1,7 @@
+ClickCrystals 1.21.11 + ClickScript 1.4.1 backport. MIT, see LICENSE.
+NOT COMPILED. Base: upstream commit 1e4dff37 (Mojang-mapped 1.21.11 snapshot).
+
+Needs JDK 21.
+  Windows:  gradlew.bat build
+  Linux:    ./gradlew build
+Jar: build/libs/ClickCrystals-1.21.11-1.4.1-scripting.jar  (not the -sources jar)
